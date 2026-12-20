@@ -43,12 +43,8 @@
 <body class="flex flex-col">
 
     <div id="safety-overlay">
-        <!-- Spinner de carga inicial -->
         <div id="loading-spinner" class="w-10 h-10 border-2 border-oro/20 border-t-oro rounded-full animate-spin"></div>
 
-        <!-- =========================================================================
-        FORMULARIO DE LOGIN DE PRUEBA INTEGRADO
-        ========================================================================= -->
         <div id="login-container" class="hidden w-full max-w-sm p-8 bg-[#0F0F0F] border border-gray-900 rounded-[32px] text-center shadow-2xl mx-4">
             <div class="w-12 h-12 gold-box rounded-2xl flex items-center justify-center text-black text-sm font-bold mx-auto mb-4">JI</div>
             <h2 class="texto-dorado uppercase tracking-widest text-lg font-black mb-6">LUXURY LOGIN</h2>
@@ -82,9 +78,6 @@
         </div>
     </div>
 
-    <!-- =========================================================================
-    MODAL FLOTANTE DE AJUSTES DE ACCESO (EXCLUSIVO ADMINISTRADOR)
-    ========================================================================= -->
     <div id="ajustes-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-[999] hidden flex items-center justify-center p-4">
         <div class="w-full max-w-sm bg-[#0F0F0F] border border-gray-900 rounded-[32px] p-6 text-center shadow-2xl">
             <div class="flex items-center justify-between mb-4 border-b border-gray-950 pb-3">
@@ -113,37 +106,31 @@
                     <label class="text-[8px] text-gray-500 uppercase tracking-widest font-black block mb-3">Módulos que puede ver:</label>
                     
                     <div class="space-y-2">
-                        <!-- Permiso Ventas -->
                         <label class="flex items-center justify-between p-2 rounded-xl bg-black border border-gray-950 cursor-pointer hover:border-oro/20 transition-all">
                             <span class="text-[10px] uppercase font-black tracking-wider text-gray-300"><i class="fas fa-shopping-cart text-[10px] mr-2 text-oro"></i> Ventas</span>
                             <input type="checkbox" id="perm-ventas" class="rounded border-gray-800 text-oro focus:ring-0 bg-black w-4 h-4 accent-[#D4AF37]">
                         </label>
 
-                        <!-- Permiso Cartera -->
                         <label class="flex items-center justify-between p-2 rounded-xl bg-black border border-gray-950 cursor-pointer hover:border-oro/20 transition-all">
                             <span class="text-[10px] uppercase font-black tracking-wider text-gray-300"><i class="fas fa-hand-holding-dollar text-[10px] mr-2 text-gray-500"></i> Cartera</span>
                             <input type="checkbox" id="perm-cartera" class="rounded border-gray-800 text-oro focus:ring-0 bg-black w-4 h-4 accent-[#D4AF37]">
                         </label>
 
-                        <!-- Permiso Finanzas -->
                         <label class="flex items-center justify-between p-2 rounded-xl bg-black border border-gray-950 cursor-pointer hover:border-oro/20 transition-all">
                             <span class="text-[10px] uppercase font-black tracking-wider text-gray-300"><i class="fas fa-file-invoice-dollar text-[10px] mr-2 text-oro"></i> Finanzas</span>
                             <input type="checkbox" id="perm-finanzas" class="rounded border-gray-800 text-oro focus:ring-0 bg-black w-4 h-4 accent-[#D4AF37]">
                         </label>
 
-                        <!-- Permiso Clientes -->
                         <label class="flex items-center justify-between p-2 rounded-xl bg-black border border-gray-950 cursor-pointer hover:border-oro/20 transition-all">
                             <span class="text-[10px] uppercase font-black tracking-wider text-gray-300"><i class="fas fa-address-card text-[10px] mr-2 text-gray-500"></i> Clientes</span>
                             <input type="checkbox" id="perm-clientes" class="rounded border-gray-800 text-oro focus:ring-0 bg-black w-4 h-4 accent-[#D4AF37]">
                         </label>
 
-                        <!-- Permiso Almacén -->
                         <label class="flex items-center justify-between p-2 rounded-xl bg-black border border-gray-950 cursor-pointer hover:border-oro/20 transition-all">
                             <span class="text-[10px] uppercase font-black tracking-wider text-gray-300"><i class="fas fa-box text-[10px] mr-2 text-gray-400"></i> Pestaña Almacén</span>
                             <input type="checkbox" id="perm-almacen" class="rounded border-gray-800 text-oro focus:ring-0 bg-black w-4 h-4 accent-[#D4AF37]">
                         </label>
 
-                        <!-- Permiso Equipo -->
                         <label class="flex items-center justify-between p-2 rounded-xl bg-black border border-gray-950 cursor-pointer hover:border-oro/20 transition-all">
                             <span class="text-[10px] uppercase font-black tracking-wider text-gray-300"><i class="fas fa-chart-line text-[10px] mr-2 text-oro"></i> Pestaña Equipo</span>
                             <input type="checkbox" id="perm-equipo" class="rounded border-gray-800 text-oro focus:ring-0 bg-black w-4 h-4 accent-[#D4AF37]">
@@ -168,7 +155,6 @@
                 <div class="w-2 h-2 bg-green-600 rounded-full animate-pulse"></div>
                 <span id="user-name-display" class="text-[8px] text-gray-500 font-bold uppercase tracking-widest">CARGANDO...</span>
             </div>
-            <!-- BOTÓN DE AJUSTES EN EL MENÚ (SOLO ADMIN) -->
             <button id="btn-ajustes" onclick="abrirAjustes()" class="hidden flex items-center justify-center w-8 h-8 rounded-full bg-white/5 border border-white/10 text-white/50 active:text-oro active:border-oro transition-all">
                 <i class="fas fa-cog text-xs"></i>
             </button>
@@ -225,7 +211,6 @@
                     <div class="icon-circle bg-white/5 border border-white/10 text-white"><i class="fas fa-box opacity-70"></i></div>
                     <span class="text-white font-black text-[11px] uppercase">Productos</span>
                 </a>
-                <!-- ACCESO AL CATÁLOGO DIGITAL EN ALMACÉN -->
                 <a href="catalogo.html" class="box-item border-oro/20">
                     <div class="icon-circle bg-oro/10 text-oro border border-oro/20">
                         <i class="fas fa-book-open"></i>
@@ -273,20 +258,23 @@
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
 
-        // =========================================================================
-        // CARGAR CONFIGURACIÓN DE PERMISOS DINÁMICOS DESDE LOCALSTORAGE
-        // =========================================================================
+        function esEntornoPruebaAislado() {
+            const proto = window.location.protocol;
+            const host = window.location.hostname;
+            return proto === 'blob:' || proto === 'about:' || proto === 'file:' || host === 'localhost' || host === '127.0.0.1' || window.self !== window.top;
+        }
+
         function obtenerConfigSocio() {
             const configDefault = {
                 correo: "socio@correo.com",
-                clave: "123456", // Clave por defecto inicial para tu socio
+                clave: "123456",
                 permisos: {
-                    ventas: true,      // Por defecto ve ventas
-                    cartera: true,     // Por defecto ve deudores
-                    finanzas: false,   // Por defecto oculto
-                    clientes: false,   // Por defecto oculto
-                    almacen: false,    // Por defecto oculto
-                    equipo: false      // Por defecto oculto
+                    ventas: true,
+                    cartera: true,
+                    finanzas: false,
+                    clientes: false,
+                    almacen: false,
+                    equipo: false
                 }
             };
             const guardada = localStorage.getItem('luxury_config_socio');
@@ -309,19 +297,14 @@
                 document.getElementById('user-name-display').innerText = userName;
                 sessionStorage.setItem('currentUserId', uidActivo);
 
-                // Recuperamos la configuración del socio dinámica
                 const configSocio = obtenerConfigSocio();
 
-                // --- VALIDACIÓN DE CORREO DEL SOCIO DINÁMICO ---
                 if (emailActivo && emailActivo.toLowerCase() === configSocio.correo.toLowerCase()) {
-                    // Ocultar botón de ajustes (engranaje) para el socio
                     const btnAjustes = document.getElementById('btn-ajustes');
                     if (btnAjustes) btnAjustes.style.display = 'none';
 
-                    // Definimos qué pestañas de navegación le son permitidas según tus selecciones
                     const allowed = ['comercial'];
 
-                    // 1. Ocultar Pestañas del Menú Superior y sus contenidos de raíz si están desactivadas
                     if (!configSocio.permisos.almacen) {
                         const btnStock = document.getElementById('btn-stock');
                         if (btnStock) btnStock.style.display = 'none';
@@ -339,10 +322,8 @@
                         allowed.push('analisis');
                     }
 
-                    // Actualizamos las pestañas habilitadas para evitar saltos táctiles
                     window.allowedTabs = allowed;
 
-                    // 2. Ocultar Botones Específicos dentro de Comercial
                     if (!configSocio.permisos.ventas) {
                         const linkVentas = document.querySelector('a[href="ventas.html"]');
                         if (linkVentas) linkVentas.style.display = 'none';
@@ -360,14 +341,15 @@
                         if (linkClientes) linkClientes.style.display = 'none';
                     }
                 } else {
-                    // Si eres tú (Administrador), mostramos el botón de ajustes/engranaje
                     const btnAjustes = document.getElementById('btn-ajustes');
                     if (btnAjustes) btnAjustes.style.display = 'flex';
                     window.allowedTabs = ['comercial', 'stock', 'analisis'];
                 }
-            } else {
+            } else if (esEntornoPruebaAislado()) {
                 document.getElementById('loading-spinner').classList.add('hidden');
                 document.getElementById('login-container').classList.remove('hidden');
+            } else {
+                window.location.replace('login.html');
             }
         });
 
@@ -422,10 +404,18 @@
                 sessionStorage.removeItem('currentUserId');
                 sessionStorage.removeItem('mockUserEmail');
                 await signOut(auth);
+                if (!esEntornoPruebaAislado()) {
+                    window.location.replace('login.html');
+                    return;
+                }
                 window.location.reload();
             } catch (error) {
                 sessionStorage.removeItem('currentUserId');
                 sessionStorage.removeItem('mockUserEmail');
+                if (!esEntornoPruebaAislado()) {
+                    window.location.replace('login.html');
+                    return;
+                }
                 window.location.reload();
             }
         };
@@ -481,13 +471,11 @@
     </script>
 
     <script>
-        // Declaramos una variable global que controle qué pestañas son navegables
         window.allowedTabs = ['comercial', 'stock', 'analisis'];
         let currentIdx = 0;
 
         window.switchTab = function(tabId) {
             const allowed = window.allowedTabs || ['comercial', 'stock', 'analisis'];
-            // Si la pestaña no está permitida, bloqueamos el acceso inmediatamente
             if (!allowed.includes(tabId)) return;
 
             currentIdx = allowed.indexOf(tabId);
@@ -504,7 +492,6 @@
             const allowed = window.allowedTabs || ['comercial', 'stock', 'analisis'];
             const diff = touchstartX - e.changedTouches[0].screenX;
             
-            // Calculamos el índice basándonos únicamente en las pestañas autorizadas activas
             const activeTabBtn = document.querySelector('.tab-btn.active');
             if (!activeTabBtn) return;
             const currentTabId = activeTabBtn.id.replace('btn-', '');
@@ -522,4 +509,3 @@
     </script>
 </body>
 </html>
-
