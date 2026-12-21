@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -124,6 +123,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, setPersistence, browserLocalPersistence, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyCrjjeOoXPOtJDXDfrHLOA4Ny0QW2zfVWk",
@@ -136,8 +136,28 @@
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
+        const db = getFirestore(app);
 
         let isLogin = true;
+        let checkingAccess = false;
+
+        async function verificarAccesoUsuario(user) {
+            try {
+                const ref = doc(db, "control_accesos", user.uid);
+                const snap = await getDoc(ref);
+                if (snap.exists()) {
+                    const data = snap.data();
+                    const estado = (data.estado || "").toLowerCase();
+                    if (data.activo === false || estado === "inhabilitado" || estado === "suspendido" || estado === "moroso") {
+                        return false;
+                    }
+                }
+                return true;
+            } catch (error) {
+                console.error("Error verificando acceso:", error);
+                return true;
+            }
+        }
 
         window.toggleAuthMode = function() {
             isLogin = !isLogin;
@@ -172,8 +192,20 @@
                         await signOut(auth);
                     }
                     
-                    await signInWithEmailAndPassword(auth, email, pass);
-                    
+                    checkingAccess = true;
+                    const cred = await signInWithEmailAndPassword(auth, email, pass);
+                    const permitido = await verificarAccesoUsuario(cred.user);
+
+                    if (!permitido) {
+                        await signOut(auth);
+                        checkingAccess = false;
+                        showMsg("Tu cuenta está inhabilitada. Debes realizar el pago para poder acceder.");
+                        loader.style.display = 'none';
+                        btn.disabled = false;
+                        return;
+                    }
+
+                    checkingAccess = false;
                     // 3. Redirección forzada tras confirmar que la sesión se grabó
                     window.location.href = 'index.html';
                 } else {
@@ -184,8 +216,10 @@
                     btn.disabled = false;
                 }
             } catch (error) {
+                checkingAccess = false;
                 console.error(error);
                 let errorMsg = "Error de Acceso";
+                if (error.code === 'auth/user-disabled') errorMsg = "Tu cuenta está inhabilitada. Debes realizar el pago para poder acceder.";
                 if (error.code === 'auth/invalid-credential') errorMsg = "Clave o Correo Incorrectos";
                 if (error.code === 'auth/email-already-in-use') errorMsg = "Este correo ya está registrado";
                 if (error.code === 'auth/weak-password') errorMsg = "Clave demasiado débil";
@@ -203,13 +237,18 @@
         }
 
         // Bloqueo de seguridad: Si ya estás logueado con correo, no te deja quedarte en el login
-        onAuthStateChanged(auth, (user) => {
+        onAuthStateChanged(auth, async (user) => {
+            if (checkingAccess) return;
             if (user && !user.isAnonymous) {
+                const permitido = await verificarAccesoUsuario(user);
+                if (!permitido) {
+                    await signOut(auth);
+                    showMsg("Tu cuenta está inhabilitada. Debes realizar el pago para poder acceder.");
+                    return;
+                }
                 window.location.href = 'index.html';
             }
         });
     </script>
 </body>
 </html>
-
-```
